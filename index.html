@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adonai Café</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fefbf6;
+      color: #4e342e;
+
+      background-image: url('imagenes/guacamaya.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    a { text-decoration: none; }
+
+    header.hero {
+      background-image: url('imagenes/guacamaya.png');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-attachment: fixed;
+      background-color: #d7a86e;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem 1rem;
+      color: white;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      width: 100%;
+    }
+
+    .logo img {
+      height: 450px;
+      width: 450px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .menu {
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+      margin: 0;
+      padding: 0;
+    }
+
+    .menu li a {
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.3rem;
+      padding: 0.8rem 1.5rem;
+      background-color: rgba(0, 0, 0, 0.3);
+      border-radius: 10px;
+      transition: background 0.3s ease;
+    }
+
+    .menu li a:hover {
+      background-color: rgba(0, 0, 0, 0.4);
+    }
+
+    .intro-text {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .intro-text h1 {
+      font-size: 4.5rem;
+      font-weight: 700;
+    }
+
+    .intro-text p {
+      font-size: 1.6rem;
+    }
+
+    .acciones {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn, .btn-mini {
+      background-color: #ffddc1;
+      color: #4e342e;
+      padding: 0.75rem 1.5rem;
+      border-radius: 25px;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover, .btn-mini:hover {
+      background-color: #ffe4d1;
+    }
+
+    .btn-secundario {
+      background-color: white;
+      border: 2px solid #4e342e;
+    }
+
+    .historia, .contacto, .reserva {
+      text-align: center;
+      padding: 2rem 1rem;
+      background-color: #fff8f0;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .submenu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: rgba(0, 0, 0, 0.6);
+      list-style: none;
+      padding: 0.5rem 0;
+      margin: 0;
+      border-radius: 10px;
+      z-index: 999;
+    }
+
+    .submenu li a {
+      display: block;
+      padding: 0.5rem 1.5rem;
+      white-space: nowrap;
+      font-size: 1rem;
+      color: white;
+      font-weight: 500;
+      transition: background 0.3s;
+    }
+
+    .submenu li a:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .dropdown:hover .submenu {
+      display: block;
+    }
+
+    .productos {
+      display: flex;
+      flex-direction: column;
+      padding: 2rem 1rem;
+      gap: 1.5rem;
+    }
+
+    .producto {
+      background-color: white;
+      border-radius: 10px;
+      text-align: center;
+      padding: 1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .producto:hover {
+      transform: scale(1.03);
+    }
+
+    .producto img {
+      width: 100%;
+      max-width: 250px;
+      height: auto;
+      border-radius: 6px;
+    }
+
+    .producto h3 {
+      margin-top: 0.75rem;
+    }
+
+    .btn-mini {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0.4rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .galeria {
+      padding: 2rem 1rem;
+      background-color: #f4ede4;
+      text-align: center;
+    }
+
+    .imagenes {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .imagenes img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .info{
+      background-color: #fff8f0;
+      padding: 3rem 1rem;
+      display: grid;
+      grid-template-columns: 1fr; 
+      gap: 1.3rem;
+    }
+
+    .info .historia{
+      background: white;
+      border-radius: 18px;
+      padding: 1.5rem 1.3rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      border: 1px solid rgba(78,52,46,0.10);
+      text-align: left;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .info .historia h2{
+      margin: 0 0 .5rem 0;
+      font-size: 1.6rem;
+      color: #4e342e;
+    }
+
+    .info .historia p{
+      margin: 0;
+      line-height: 1.65;
+      font-size: 1.05rem;
+      color: #5a3b34;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .menu {
+        flex-direction: column;
+        width: 100%;
+        align-items: flex-start;
+      }
+
+      .menu li a {
+        font-size: 1.1rem;
+        padding: 0.6rem 1rem;
+      }
+
+      .logo img {
+        height: 100px;
+        width: 100px;
+      }
+
+      .intro-text h1 {
+        font-size: 2rem;
+      }
+
+      .intro-text p {
+        font-size: 1rem;
+      }
+
+      .acciones {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .btn, .btn-mini {
+        width: 100%;
+        max-width: 200px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .productos {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+
+      .producto {
+        flex: 0 0 48%;
+      }
+
+      .imagenes {
+        flex-direction: row;
+        justify-content: space-around;
+      }
+
+      .imagenes img {
+        width: 30%;
+      }
+
+    
+      .info{
+        grid-template-columns: repeat(2, 1fr);
+        padding: 3.5rem 2rem;
+      }
+
+      .info .historia{
+        margin: 0;
+        max-width: none;
+      }
+
+      .historia-wide{
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (min-width: 992px) {
+      .producto {
+        flex: 0 0 30%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="hero" id="inicio">
+    <nav class="navbar">
+      <a href="#inicio" class="logo">
+        <img src="imagenes/logoadonai.png" alt="Adonai Café Logo">
+      </a>
+
+   <ul class="menu">
+  <li class="dropdown">
+    <a href="#inicio">Inicio</a>
+    <ul class="submenu">
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#valores">Valores</a></li>
+      <li><a href="#equipo">Equipo</a></li>
+    </ul>
+  </li>
+
+  <!-- ✅ NUEVOS BOTONES VISIBLES -->
+  <li class="only-desktop"><a href="#nosotros">Nosotros</a></li>
+  <li class="only-desktop"><a href="#valores">Valores</a></li>
+  <li class="only-desktop"><a href="#equipo">Equipo</a></li>
+
+  <li><a href="#menu">Menú</a></li>
+  <li><a href="#historia">Historia</a></li>
+  <li><a href="#galeria">Galería</a></li>
+  <li><a href="#contacto">Contacto</a></li>
+</ul>
+</nav>
+
+
+
+    <div class="intro-text">
+  <h1>Bienvenido a Adonai Café</h1>
+  <p>Desde 1975 en Tegucigalpa, donde cada taza cuenta una historia.</p>
+  <div class="acciones">
+    <a href="#menu" class="btn">Explorar Menú</a>
+    <a href="#reserva" class="btn btn-secundario">Reservar</a>
+  </div>
+</div>
+</header>
+
+  <!-- ✅ AHORA ESTA PARTE SE VERÁ BONITA -->
+  <section class="info">
+  <section id="nosotros" class="historia">
+    <h2>Nosotros</h2>
+    <p>Somos un café tradicional en el Centro de Tegucigalpa con más de 50 años compartiendo café hondureño.</p>
+
+    <ul class="bullets">
+      <li>Enfocado en peatones que salen de oficinas (25–40 años).</li>
+      <li>Servicio rápido y consistente para quienes van con prisa.</li>
+      <li>Café hondureño, ambiente cálido y atención cercana.</li>
+    </ul>
+  </section>
+
+  <section id="valores" class="historia">
+    <h2>Valores</h2>
+
+    <ul class="bullets">
+      <li><strong>Tradición:</strong> 50 años de historia en el centro.</li>
+      <li><strong>Calidad:</strong> ingredientes frescos y café bien hecho.</li>
+      <li><strong>Calidez:</strong> trato humano y ambiente acogedor.</li>
+      <li><strong>Eficiencia:</strong> atención rápida sin perder detalle.</li>
+    </ul>
+  </section>
+
+  <section id="equipo" class="historia">
+    <h2>Equipo</h2>
+    <p>Un equipo comprometido con servir una experiencia auténtica.</p>
+
+    <ul class="bullets">
+      <li>Baristas con pasión por el café.</li>
+      <li>Atención amable y recomendaciones rápidas.</li>
+      <li>Ambiente limpio, cómodo y agradable.</li>
+    </ul>
+  </section>
+
+  <section id="historia" class="historia historia-wide">
+    <h2>Nuestra Historia</h2>
+    <p>
+      Adonai Café nació como un pequeño rincón para compartir el mejor café hondureño con una comunidad unida.
+      Más de cinco décadas después, seguimos sirviendo calidez y calidad en cada taza.
+    </p>
+
+    <ul class="bullets bullets-wide">
+      <li><strong>1975:</strong> apertura en Tegucigalpa.</li>
+      <li><strong>Hoy:</strong> 15 productos insignia para café y acompañamientos.</li>
+      <li><strong>Promesa:</strong> sabor, tradición y rapidez para el día a día.</li>
+    </ul>
+  </section>
+</section>
+
+<h2 class="titulo-seccion">Nuestro Menú</h2>
+<p class="sub-seccion">15 productos preparados con tradición y calidad.</p>
+
+
+  <section id="menu" class="productos">
+    <article class="producto">
+      <img src="imagenes/capuccino.jpg.png" alt="Capuccino" />
+      <h3>Capuccino Clásico</h3>
+      <p>Espuma cremosa con un toque de canela y cacao.</p>
+      <a href="#reserva" class="btn-mini">Ordenar ahora</a>
+    </article>
+
+    <article class="producto">
+      <img src="imagenes/coldbrew.png" alt="Cold Brew" />
+      <h3>Cold Brew</h3>
+      <p>Café infusionado en frío con notas cítricas.</p>
+      <a href="#reserva" class="btn-mini">Ordenar ahora</a>
+    </article>
+
+    <article class="producto">
+      <img src="imagenes/tostadaaguacate.png" alt="Tostada de aguacate" />
+      <h3>Tostada con Aguacate</h3>
+      <p>Pan rústico con aguacate, tomate y semillas.</p>
+      <a href="#reserva" class="btn-mini">Ordenar ahora</a>
+    </article>
+
+    <article class="producto">
+      <img src="imagenes/lattevainilla.png" alt="Latte Vainilla" />
+      <h3>Latte con Vainilla</h3>
+      <p>Espresso con leche y esencia natural de vainilla.</p>
+      <a href="#reserva" class="btn-mini">Ordenar ahora</a>
+    </article>
+
+    <article class="producto">
+      <img src="imagenes/mochachocolate.png" alt="Mocha" />
+      <h3>Mocha de Chocolate Oscuro</h3>
+      <p>Café con leche y auténtico chocolate semiamargo.</p>
+      <a href="#reserva" class="btn-mini">Ordenar ahora</a>
+    </article>
+
+    <article class="producto">
+      <img src="imagenes/chailatte.png" alt="Chai Latte" />
+      <h3>Chai Latte</h3>
+      <p>Infusión especiada con leche cremosa y canela.</p>
+      <a href="#reserva" class="btn-mini">Ordenar ahora</a>
+    </article>
+
+    <article class="producto">
+      <img src="imagenes/affogato.png" alt="Affogato" />
+      <h3>Affogato</h3>
+      <p>Helado de vainilla bañado en espresso caliente.</p>
+      <a href="#reserva" class="btn-mini">Ordenar ahora</a>
+    </article>
+
+    <article class="producto">
+      <img src="imagenes/americano.png" alt="Americano" />
+      <h3>Café Americano</h3>
+      <p>Clásico y fuerte, ideal para comenzar el día.</p>
+      <a href="#reserva" class="btn-mini">Ordenar ahora</a>
+    </article>
+
+    <article class="producto">
+      <img src="imagenes/matchalatte.png" alt="Matcha Latte" />
+      <h3>Matcha Latte</h3>
+      <p>Té verde japonés con leche vegetal al vapor.</p>
+      <a href="#reserva" class="btn-mini">Ordenar ahora</a>
+    </article>
+
+    <article class="producto">
+      <img src="imagenes/flat&white.png" alt="Flat White" />
+      <h3>Flat White</h3>
+      <p>Espresso doble con microespuma de leche.</p>
+      <a href="#reserva" class="btn-mini">Ordenar ahora</a>
+    </article>
+
+    <article class="producto">
+      <img src="imagenes/pancanela.png" alt="Panecillo de Canela" />
+      <h3>Panecillo de Canela</h3>
+      <p>Horneado suave, relleno de canela y azúcar morena.</p>
+      <a href="#reserva" class="btn-mini">Ordenar ahora</a>
+    </article>
+
+    <article class="producto">
+      <img src="imagenes/galletaalmendra.png" alt="Galleta de Almendra" />
+      <h3>Galleta de Almendra</h3>
+      <p>Galleta crujiente con almendras y miel natural.</p>
+      <a href="#reserva" class="btn-mini">Ordenar ahora</a>
+    </article>
+
+    <article class="producto">
+      <img src="imagenes/frappuccinocaramelo.png" alt="Frappuccino" />
+      <h3>Frappuccino Caramelo</h3>
+      <p>Bebida frappé de café con caramelo y crema batida.</p>
+      <a href="#reserva" class="btn-mini">Ordenar ahora</a>
+    </article>
+
+    <article class="producto">
+      <img src="imagenes/quichevegetal.png" alt="Quiche Vegetal" />
+      <h3>Mini Quiche Vegetal</h3>
+      <p>Huevos, espinaca y queso en masa artesanal.</p>
+      <a href="#reserva" class="btn-mini">Ordenar ahora</a>
+    </article>
+
+    <article class="producto">
+      <img src="imagenes/cafeolla.png" alt="Café de Olla" />
+      <h3>Café de Olla</h3>
+      <p>Preparado con canela y panela, al estilo tradicional.</p>
+      <a href="#reserva" class="btn-mini">Ordenar ahora</a>
+    </article>
+  </section>
+
+  <section id="galeria" class="galeria">
+    <h2>Galería</h2>
+    <div class="imagenes">
+      <img src="imagenes/ambientecafe.png.jfif" alt="Ambiente del café">
+      <img src="imagenes/cafesypostres.png" alt="Café y postres">
+      <img src="imagenes/barracafe.png" alt="Barra de café">
+    </div>
+  </section>
+
+  <section id="reserva" class="reserva">
+    <h2>Reservar una Mesa</h2>
+    <p>Haz tu reserva para que te esperemos con tu café favorito.</p>
+    <a href="mailto:reservas@adonaicafe.hn" class="btn">Enviar solicitud</a>
+  </section>
+
+  <section id="contacto" class="contacto">
+    <h2>Contáctanos</h2>
+    <p>📍 Barrio Centro, Tegucigalpa</p>
+    <p>📞 (504) 2222-3333</p>
+    <p>✉️ contacto@adonaicafe.hn</p>
+    <a href="https://wa.me/50499999999" class="btn-mini">Escribir por WhatsApp</a>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Adonai Café</p>
+  </footer>
+</body>
+</html>
